@@ -3,8 +3,8 @@ const state = { meta: null, rows: {}, loading: {}, active: new Set() };
 const $ = (id) => document.getElementById(id);
 
 const map = L.map("map", { preferCanvas: true, worldCopyJump: true }).setView([39.5, -90], 4);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-  maxZoom: 18, attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"
 });
 const layer = L.layerGroup().addTo(map);
 
@@ -80,7 +80,7 @@ function render() {
     const b = byCity[c] || (byCity[c] = { n: 0, closed: 0, withClose: 0, days: [], geo: 0 });
     b.n++;
     if (r.created_date) { if (!minD || r.created_date < minD) minD = r.created_date; if (!maxD || r.created_date > maxD) maxD = r.created_date; }
-    if (/closed|resolved|completed/i.test(r.status || "")) b.closed++;
+    if (/clos|resol|complet|abat/i.test(r.status || "")) b.closed++;
     if (r.created_date && r.closed_date) {
       const d = (new Date(r.closed_date) - new Date(r.created_date)) / 86400000;
       if (d >= 0 && d < 3650) { b.days.push(d); days.push(d); b.withClose++; withClose++; }
