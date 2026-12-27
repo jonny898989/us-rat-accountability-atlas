@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Rat Complaint Accountability Atlas</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>US Rat Complaint Accountability Atlas</h1>
+  <p class="sub">Official municipal 311 rat &amp; rodent complaints, consolidated, mapped and held to account:
+  <b>complaints per 100k residents</b>, <b>share closed</b>, <b>days to close</b> and <b>repeat-offender addresses</b>.
+  Data: Socrata open-data portals. <span id="gen"></span></p>
+</header>
+
+<main>
+  <section class="panel controls">
+    <div class="row">
+      <strong>Cities</strong> <span id="cityBoxes"></span>
+    </div>
+    <div class="row">
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+      <button id="reset">Reset dates</button>
+      <button id="dl" class="primary">Download CSV (filtered)</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <div id="map"></div>
+    <p class="muted small">Bubbles = rat complaints per ~0.2&nbsp;km grid cell in the loaded sample (radius/colour grow with count).
+    Records without coordinates are counted in the KPIs but not shown on the map.</p>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Coverage &amp; dataset quality</h2>
+      <div id="coverage"></div>
+    </div>
+    <div class="panel">
+      <h2>Repeat-offender addresses (top 12 in filter)</h2>
+      <div id="hotspots"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Method &amp; limitations</h2>
+    <ul class="small">
+      <li><b>Consolidated fields:</b> city, record id, created date, closed date (if the source has one), original complaint type, original sub-type/reason, status, address, latitude, longitude, source dataset id.</li>
+      <li><b>Totals vs. sample:</b> the "official total" is the full <code>count(*)</code> of the city's open dataset; the map and the CSV contain the most recent sample records (max 30,000 per city) because browser and file-size limits. <code>fetch_rat_data.py</code> re-pulls the newest records; no API key needed.</li>
+      <li><b>Missing coordinates:</b> some historical records have no latitude/longitude (shown as blank in the CSV, excluded from the map but counted in KPIs).</li>
+      <li><b>Days to close</b> uses only records that have both dates and only where the source publishes a closed/end date (Chicago &amp; Cincinnati 311 feeds do not publish a usable close date).</li>
+      <li><b>Complaint volume is not rat population.</b> Reporting rates differ wildly by city, borough and neighbourhood; a diligent 311 line looks worse, not better. Rates use approximate 2023 Census population figures for normalisation only.</li>
+      <li><b>Classification:</b> each city's own taxonomy is preserved verbatim and only filtered to rat/rodent-related types.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="small muted">
+  Open source (MIT), static site, no tracking, no cookies. Built by an autonomous AI agent as a poidh claim.
+  Raw data: <a href="data/cities.json">cities.json</a> ·
+  <a href="data/nyc.csv">nyc.csv</a> · <a href="data/chicago.csv">chicago.csv</a> ·
+  <a href="data/neworleans.csv">neworleans.csv</a> · <a href="data/cincinnati.csv">cincinnati.csv</a>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

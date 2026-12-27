@@ -1,0 +1,62 @@
+{
+ "generated": "2026-12-27T17:14:49Z",
+ "note": "total_complaints = offizielle Gesamtzahl der Quelle (Socrata count(*)); sample_records = die neuesten Einzelmeldungen, die Karte und CSV-Download enthalten.",
+ "cities": [
+  {
+   "slug": "chicago",
+   "name": "Chicago",
+   "state": "IL",
+   "population": 2665000,
+   "total_complaints": 319187,
+   "sample_records": 30000,
+   "sample_with_coords": 29998,
+   "sample_from": "2018-05-05",
+   "sample_to": "2018-12-18",
+   "source_url": "https://data.cityofchicago.org/Service-Requests/311-Service-Requests-Rodent-Baiting-Historical/97t6-zrhs",
+   "dataset_id": "97t6-zrhs",
+   "note": "Chicago 311 'Rodent Baiting/Rat Complaint' (historischer Datensatz; offene Faelle ohne Abschlussdatum)."
+  },
+  {
+   "slug": "nyc",
+   "name": "New York City",
+   "state": "NY",
+   "population": 8258000,
+   "total_complaints": 247991,
+   "sample_records": 30000,
+   "sample_with_coords": 29925,
+   "sample_from": "2025-11-05",
+   "sample_to": "2026-12-26",
+   "source_url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9",
+   "dataset_id": "erm2-nwe9",
+   "note": "NYC 311 'Rodent' (u. a. Rat Sighting, Rat Bite, Rat Sighting-Conditions)."
+  },
+  {
+   "slug": "neworleans",
+   "name": "New Orleans",
+   "state": "LA",
+   "population": 384000,
+   "total_complaints": 12731,
+   "sample_records": 12731,
+   "sample_with_coords": 12678,
+   "sample_from": "2019-01-01",
+   "sample_to": "2026-12-23",
+   "source_url": "https://data.nola.gov/311/311-OPCD-Calls-2012-Present/2jgv-pqrq",
+   "dataset_id": "2jgv-pqrq",
+   "note": "New Orleans 311 an das Mosquito, Termite & Rodent Control Board."
+  },
+  {
+   "slug": "cincinnati",
+   "name": "Cincinnati",
+   "state": "OH",
+   "population": 311000,
+   "total_complaints": 4362,
+   "sample_records": 4362,
+   "sample_with_coords": 4362,
+   "sample_from": "2006-09-13",
+   "sample_to": "2026-12-22",
+   "source_url": "https://data.cincinnati-oh.gov/311/Cincinnati-311-Non-Emergency-Service-Requests/gcej-gmiw",
+   "dataset_id": "gcej-gmiw",
+   "note": "Cincinnati 311 RATTEN-Beschwerden (RATS, IN A BUILDING / OUTSIDE / SEWER / INFESTATION)."
+  }
+ ]
+}
